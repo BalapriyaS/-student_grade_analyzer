@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Overview — Student Grade Analyzer{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Academic Performance Overview</h1>
+    <p class="subtitle">Monitor student results and understand academic performance.</p>
+  </div>
+  <a href="{{ url_for('add_student') }}" class="btn btn-primary">+ Add Student</a>
+</header>
+
+<section class="stats-grid">
+  <div class="card stat-card"><div class="stat-label">Total Students</div><div class="stat-value">{{ analytics.total_students }}</div></div>
+  <div class="card stat-card"><div class="stat-label">Class Average</div><div class="stat-value">{{ "%.1f"|format(analytics.class_average) }}%</div></div>
+  <div class="card stat-card"><div class="stat-label">Students Passed</div><div class="stat-value text-success">{{ analytics.passed_count }}</div></div>
+  <div class="card stat-card"><div class="stat-label">Students Failed</div><div class="stat-value text-error">{{ analytics.failed_count }}</div></div>
+</section>
+
+<section class="charts-grid">
+  <div class="card"><h3>Grade Distribution</h3><canvas id="gradeChart" height="200"></canvas></div>
+  <div class="card"><h3>Subject Performance</h3><canvas id="subjectChart" height="200"></canvas></div>
+  <div class="card"><h3>Pass vs Fail</h3><canvas id="passFailChart" height="200"></canvas></div>
+</section>
+
+<section class="card table-card">
+  <div class="card-header"><h2>Recent Student Activity</h2><a href="{{ url_for('student_records') }}">View All</a></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Student Name</th><th>Register Number</th><th>Department</th><th>Total Marks</th><th>Average</th><th>Grade</th><th>Status</th><th>View Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students[:8] %}
+        <tr>
+          <td>{{ s.name }}</td>
+          <td class="mono">{{ s.register_number }}</td>
+          <td>{{ s.department }}</td>
+          <td class="mono">{{ s.total_marks }} / 500</td>
+          <td class="mono">{{ "%.1f"|format(s.average_marks) }}%</td>
+          <td><strong>{{ s.grade }}</strong></td>
+          <td class="{{ 'text-success' if s.status == 'PASS' else 'text-error' }}"><strong>{{ s.status }}</strong></td>
+          <td><a class="btn btn-sm" href="{{ url_for('student_details', student_id=s.id) }}">View Details</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="empty-cell">No student records yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.renderDashboardCharts && window.renderDashboardCharts({{ analytics | tojson }});
+</script>
+{% endblock %}

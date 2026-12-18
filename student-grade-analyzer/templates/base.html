@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Student Grade Analyzer{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark">SGA</div>
+          <div>
+            <div class="brand-title">Student Grade Analyzer</div>
+            <div class="brand-subtitle">{{ settings.academic_term }}</div>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="{{ url_for('dashboard') }}" class="nav-link {% if active_page == 'overview' %}active{% endif %}">Overview</a>
+          <a href="{{ url_for('add_student') }}" class="nav-link {% if active_page == 'add_student' %}active{% endif %}">Add Student</a>
+          <a href="{{ url_for('student_records') }}" class="nav-link {% if active_page == 'records' %}active{% endif %}">Student Records</a>
+          <a href="{{ url_for('analytics') }}" class="nav-link {% if active_page == 'analytics' %}active{% endif %}">Performance Analytics</a>
+          <a href="{{ url_for('reports') }}" class="nav-link {% if active_page == 'reports' %}active{% endif %}">Reports</a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="profile-avatar">AA</div>
+          <div>
+            <div class="profile-name">Academic Coordinator</div>
+            <div class="profile-role">{{ settings.institution_name }}</div>
+          </div>
+        </div>
+      </aside>
+      <main class="main-content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

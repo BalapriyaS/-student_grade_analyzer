@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }} — Performance Report{% endblock %}
+{% block content %}
+<header class="page-header no-print">
+  <div>
+    <h1>Individual Student Report</h1>
+    <p class="subtitle">{{ student.name }} ({{ student.register_number }})</p>
+  </div>
+  <div class="header-actions">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    <button type="button" onclick="window.print()" class="btn btn-secondary">Print Report</button>
+    <a href="{{ url_for('download_student_pdf', student_id=student.id) }}" class="btn btn-primary">Download PDF</a>
+  </div>
+</header>
+
+<section class="card report-card">
+  <div class="report-banner">
+    <div>
+      <div class="banner-sub">{{ settings.institution_name }}</div>
+      <h2>Academic Performance Report</h2>
+    </div>
+    <div class="banner-right">
+      <div>{{ student.department }}</div>
+      <div>{{ student.academic_year }} · {{ student.semester }}</div>
+    </div>
+  </div>
+
+  <div class="stats-grid" style="margin-top: 1rem;">
+    <div class="stat-box"><span>Total Marks</span><strong>{{ student.total_marks }} / 500</strong></div>
+    <div class="stat-box"><span>Average Percentage</span><strong>{{ "%.2f"|format(student.percentage) }}%</strong></div>
+    <div class="stat-box"><span>Overall Grade</span><strong>{{ student.grade }}</strong></div>
+    <div class="stat-box"><span>Final Status</span><strong class="{{ 'text-success' if student.status == 'PASS' else 'text-error' }}">{{ student.status }}</strong></div>
+  </div>
+
+  <table style="margin-top: 1.5rem;">
+    <thead>
+      <tr><th>Code</th><th>Subject</th><th>Marks</th><th>Progress</th><th>Grade</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for subj in student.subject_breakdown %}
+      <tr>
+        <td class="mono">{{ subj.code }}</td>
+        <td>{{ subj.name }}</td>
+        <td class="mono">{{ subj.marks }} / {{ subj.max_marks }}</td>
+        <td>
+          <div class="progress-track">
+            <div class="progress-fill {{ 'fill-error' if subj.status == 'FAIL' else 'fill-primary' }}" style="width: {{ subj.marks }}%;"></div>
+          </div>
+        </td>
+        <td><strong>{{ subj.grade }}</strong></td>
+        <td class="{{ 'text-success' if subj.status == 'PASS' else 'text-error' }}"><strong>{{ subj.status }}</strong></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="summary-callout">
+    <strong>Performance Summary:</strong> {{ student.performance_summary }}
+  </div>
+</section>
+{% endblock %}

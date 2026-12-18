@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Performance Analytics — Student Grade Analyzer{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Performance Analytics</h1>
+    <p class="subtitle">Real-time cohort analytics computed in Python from SQLite.</p>
+  </div>
+</header>
+
+<section class="stats-grid">
+  <div class="card stat-card"><div class="stat-label">Overall Class Average</div><div class="stat-value">{{ "%.2f"|format(analytics.class_average) }}%</div></div>
+  <div class="card stat-card"><div class="stat-label">Pass Percentage</div><div class="stat-value text-success">{{ analytics.pass_percentage }}%</div></div>
+  <div class="card stat-card"><div class="stat-label">Fail Percentage</div><div class="stat-value text-error">{{ analytics.fail_percentage }}%</div></div>
+  <div class="card stat-card"><div class="stat-label">Highest Score</div><div class="stat-value">{{ analytics.highest_student.name if analytics.highest_student else '—' }}</div></div>
+</section>
+
+<section class="charts-grid">
+  <div class="card"><h3>Grade Distribution</h3><canvas id="gradeChart" height="220"></canvas></div>
+  <div class="card"><h3>Subject-Wise Averages</h3><canvas id="subjectChart" height="220"></canvas></div>
+  <div class="card"><h3>Pass vs Fail</h3><canvas id="passFailChart" height="220"></canvas></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.renderDashboardCharts && window.renderDashboardCharts({{ analytics | tojson }});
+</script>
+{% endblock %}

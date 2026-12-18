@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Add Student — Student Grade Analyzer{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Add Student</h1>
+    <p class="subtitle">Register student details and subject marks (0–100) for Python grade calculation.</p>
+  </div>
+</header>
+
+<form method="POST" action="{{ url_for('add_student') }}" class="card form-card">
+  <div class="form-grid">
+    <div class="field">
+      <label for="name">Full Name</label>
+      <input id="name" name="name" type="text" required value="{{ form_data.get('name', '') }}" />
+      {% if errors.get('detail_errors', {}).get('name') %}<span class="error-msg">{{ errors['detail_errors']['name'] }}</span>{% endif %}
+    </div>
+    <div class="field">
+      <label for="register_number">Register Number</label>
+      <input id="register_number" name="register_number" type="text" required value="{{ form_data.get('register_number', '') }}" />
+      {% if errors.get('detail_errors', {}).get('register_number') %}<span class="error-msg">{{ errors['detail_errors']['register_number'] }}</span>{% endif %}
+    </div>
+    <div class="field">
+      <label for="department">Department</label>
+      <input id="department" name="department" type="text" required value="{{ form_data.get('department', 'Computer Science') }}" />
+    </div>
+    <div class="field">
+      <label for="academic_year">Academic Year</label>
+      <select id="academic_year" name="academic_year">
+        {% for y in ['1st Year', '2nd Year', '3rd Year', '4th Year'] %}
+        <option value="{{ y }}" {% if form_data.get('academic_year') == y %}selected{% endif %}>{{ y }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="semester">Semester</label>
+      <select id="semester" name="semester">
+        {% for sem in ['Semester 1','Semester 2','Semester 3','Semester 4','Semester 5','Semester 6','Semester 7','Semester 8'] %}
+        <option value="{{ sem }}" {% if form_data.get('semester') == sem %}selected{% endif %}>{{ sem }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <h3 class="section-divider">Subject Marks (0–100)</h3>
+  <div class="form-grid">
+    {% for key, label in [('python','Python Programming'),('mathematics','Mathematics'),('english','English'),('physics','Physics'),('chemistry','Chemistry')] %}
+    <div class="field">
+      <label for="{{ key }}">{{ label }}</label>
+      <input id="{{ key }}" name="{{ key }}" type="number" min="0" max="100" required value="{{ form_data.get('marks', {}).get(key, '') }}" />
+      {% if errors.get('mark_errors', {}).get(key) %}<span class="error-msg">{{ errors['mark_errors'][key] }}</span>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="form-actions">
+    <button type="reset" class="btn btn-secondary">Clear Form</button>
+    <button type="submit" class="btn btn-primary">Submit and Analyze</button>
+  </div>
+</form>
+{% endblock %}

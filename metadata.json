@@ -1,0 +1,6 @@
+{
+  "name": "Student Grade Analyzer",
+  "description": "Academic performance management, automated grade calculation, analytics, and PDF reporting for student cohorts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

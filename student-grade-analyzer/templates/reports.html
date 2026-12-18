@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Reports — Student Grade Analyzer{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Report Management</h1>
+    <p class="subtitle">Generate, view, print, and download student performance PDF reports.</p>
+  </div>
+</header>
+
+<section class="card table-card">
+  <div class="card-header"><h2>Student Reports</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Student Name</th><th>Register No.</th><th>Department</th><th>Average</th><th>Grade</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td>{{ s.name }}</td>
+          <td class="mono">{{ s.register_number }}</td>
+          <td>{{ s.department }}</td>
+          <td class="mono">{{ "%.1f"|format(s.percentage) }}%</td>
+          <td><strong>{{ s.grade }}</strong></td>
+          <td class="{{ 'text-success' if s.status == 'PASS' else 'text-error' }}"><strong>{{ s.status }}</strong></td>
+          <td class="actions-cell">
+            <a class="btn btn-sm" href="{{ url_for('student_details', student_id=s.id) }}">View</a>
+            <a class="btn btn-sm btn-primary" href="{{ url_for('download_student_pdf', student_id=s.id) }}">Download PDF</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="empty-cell">No student records available.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
